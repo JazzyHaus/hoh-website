@@ -187,6 +187,30 @@ p.lede { font-size: 1.08rem; color: var(--espresso-soft); font-weight: 300; }
 .btn-jade:hover { background: var(--jade); border-color: var(--jade); }
 .btn-block { width: 100%; }
 
+/* Quiet tertiary CTA — a text link, not a box. Reserve boxed buttons
+   (.btn-primary / .btn-outline) for the one or two actions per page
+   that should genuinely compete for attention; everything else earns
+   its click on the strength of the word, not a border. */
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 4px;
+  transition: color var(--transition), border-color var(--transition), gap var(--transition);
+}
+.btn-quiet:hover { color: var(--jade-deep); border-color: var(--jade-deep); gap: 0.9rem; }
+.btn-quiet::after { content: '\2192'; transition: transform var(--transition); }
+.btn-quiet:hover::after { transform: translateX(2px); }
+.btn-quiet-light { color: var(--ivory); border-color: var(--line-light); }
+.btn-quiet-light:hover { color: var(--champagne); border-color: var(--champagne); }
+
 /* ---------- Header / Nav ---------- */
 .site-header {
   position: fixed;
@@ -410,10 +434,14 @@ body.nav-open { overflow: hidden; }
 .page-hero .eyebrow { color: var(--champagne); }
 .page-hero p.lede { color: var(--ivory-deep); max-width: 640px; margin: var(--sp-2) auto 0; }
 
-/* ---------- Image placeholders ---------- */
+/* ---------- Image placeholders ----------
+   No real photography yet. These stand in for it — so they must read as
+   a quiet, considered material (like a swatch of raw silk) rather than
+   a labeled wireframe box. The description that WAS visible copy here
+   is kept only for screen readers / future dev reference. */
 .ph {
   position: relative;
-  background: linear-gradient(150deg, var(--champagne) 0%, var(--taupe) 45%, var(--espresso) 100%);
+  background: linear-gradient(148deg, var(--champagne) 0%, var(--taupe) 46%, var(--espresso) 100%);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -433,25 +461,45 @@ body.nav-open { overflow: hidden; }
 .ph::before {
   content: '';
   position: absolute; inset: 0;
-  background-image: radial-gradient(70% 60% at 40% 35%, rgba(255,255,255,0.16) 0%, transparent 70%);
+  background-image:
+    radial-gradient(70% 60% at 38% 32%, rgba(255,255,255,0.18) 0%, transparent 68%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 5px);
+}
+/* Monogram watermark stands in for photography — quiet, not descriptive */
+.ph::after {
+  content: 'H';
+  position: relative;
+  font-family: var(--font-script);
+  font-size: 2.6rem;
+  color: rgba(255,255,255,0.32);
+  line-height: 1;
 }
 .ph span {
-  position: relative;
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: rgba(255,255,255,0.88);
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  text-align: center;
-  padding: 0 1rem;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+  /* Kept for accessibility / photography-brief reference only — never shown */
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
-.ph--jade { background: linear-gradient(150deg, #9aa89c 0%, #5e6f62 50%, #2e2a24 100%); }
-.ph--dark { background: linear-gradient(150deg, var(--espresso-soft) 0%, var(--espresso) 55%, var(--black) 100%); }
+.ph--jade { background: linear-gradient(205deg, #9aa89c 0%, #5e6f62 50%, #2e2a24 100%); }
+.ph--dark { background: linear-gradient(115deg, var(--espresso-soft) 0%, var(--espresso) 55%, var(--black) 100%); }
 .ph--square { aspect-ratio: 1/1; }
 .ph--portrait { aspect-ratio: 4/5; }
 .ph--wide { aspect-ratio: 16/10; }
 .ph--tall { aspect-ratio: 3/4; }
+
+/* Auto-vary angle across repeating placeholder grids so adjacent blocks
+   never read as the same swatch copy-pasted */
+.gallery-item:nth-child(4n+2) .ph, .collection-card:nth-child(2n) .ph,
+.retail-item:nth-child(4n+3) .ph, .chapter:nth-child(2n) .chapter-thumb .ph {
+  background: linear-gradient(210deg, var(--champagne) 0%, var(--taupe) 46%, var(--espresso) 100%);
+}
+.gallery-item:nth-child(4n+3) .ph, .retail-item:nth-child(4n+2) .ph {
+  background: linear-gradient(75deg, var(--champagne) 0%, var(--taupe) 46%, var(--espresso) 100%);
+}
+.gallery-item:nth-child(4n+2) .ph::after, .collection-card:nth-child(2n) .ph::after,
+.gallery-item:nth-child(4n+3) .ph::after { font-size: 2.2rem; opacity: 0.85; }
 
 /* ---------- Split / two-column ---------- */
 .split {
@@ -467,6 +515,29 @@ body.nav-open { overflow: hidden; }
 
 .intro-copy p { margin-bottom: var(--sp-2); }
 .intro-copy p:last-of-type { margin-bottom: var(--sp-3); }
+/* ---------- Statement break ---------- */
+/* A deliberate pattern interrupt: no eyebrow, no lede, no CTA.
+   One line, held in silence. Used once per page, at most, to keep the
+   eyebrow -> headline -> lede rhythm from becoming a stamped template. */
+.statement-break {
+  padding: var(--sp-5) 0;
+  text-align: center;
+}
+.statement-break p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  line-height: 1.35;
+  max-width: 820px;
+  margin: 0 auto;
+  color: var(--espresso);
+  letter-spacing: 0.01em;
+}
+.statement-break.on-dark p { color: var(--ivory); }
+.statement-break .mark { color: var(--jade-deep); font-style: normal; }
+.statement-break.on-dark .mark { color: var(--champagne); }
+
 .manifesto-line {
   font-family: var(--font-serif);
   font-style: italic;
@@ -609,10 +680,13 @@ body.nav-open { overflow: hidden; }
 .feature-copy h2 { color: var(--ivory); }
 .feature-price {
   font-family: var(--font-serif);
-  font-size: 2.7rem;
-  color: var(--metallic);
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  color: var(--jade-deep);
   margin: var(--sp-2) 0;
 }
+.feature-copy .feature-price { color: var(--champagne); opacity: 0.9; }
 .feature-copy p.lede { color: var(--ivory-deep); margin-bottom: var(--sp-4); }
 .feature-details {
   display: grid;
@@ -669,6 +743,22 @@ body.nav-open { overflow: hidden; }
 .cta-band h2 { color: var(--ivory); max-width: 780px; margin: 0 auto; }
 .cta-band p { max-width: 580px; margin: var(--sp-3) auto var(--sp-4); color: var(--ivory-deep); }
 
+/* Light editorial closing variant — for pages that shouldn't end on the
+   same dark panel as every other page. A single centered statement,
+   no box around the background, no shout. */
+.cta-band--light {
+  background: var(--ivory);
+  color: var(--espresso-soft);
+}
+.cta-band--light .eyebrow { color: var(--jade-deep); }
+.cta-band--light h2 {
+  color: var(--espresso);
+  font-style: italic;
+  font-weight: 400;
+  max-width: 640px;
+}
+.cta-band--light p { color: var(--espresso-soft); }
+
 /* ---------- Retail categories ---------- */
 .retail-grid {
   display: grid;
@@ -710,7 +800,6 @@ body.nav-open { overflow: hidden; }
   .gallery-grid { grid-template-columns: repeat(4, 1fr); }
 }
 .gallery-item { position: relative; overflow: hidden; }
-.gallery-item .ph--square span { font-size: 0.75rem; }
 .gallery-item.hidden { display: none; }
 .gallery-caption {
   margin-top: 0.6rem;
@@ -887,34 +976,60 @@ body.nav-open { overflow: hidden; }
   color: var(--ivory-deep);
   padding: var(--sp-6) 0 var(--sp-3);
 }
-.footer-grid {
+.footer-top {
   display: grid;
-  gap: var(--sp-4);
-  margin-bottom: var(--sp-5);
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-5);
+  margin-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--line-light);
 }
-@media (min-width: 800px) {
-  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+@media (min-width: 860px) {
+  .footer-top { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--sp-6); }
 }
 .footer-logo {
   font-family: var(--font-serif);
   font-variant: small-caps;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   letter-spacing: 0.18em;
   color: var(--ivory);
   margin-bottom: var(--sp-2);
 }
 .footer-logo span { color: var(--metallic); }
-.footer-col h4 {
-  color: var(--champagne);
-  font-size: 0.64rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  margin-bottom: var(--sp-2);
-  font-family: var(--font-sans);
-  font-weight: 400;
+.footer-top p { color: var(--ivory-deep); font-size: 0.92rem; max-width: 380px; }
+
+/* Private list capture — the footer's one job, not a wall of nav links */
+.footer-signup .eyebrow { color: var(--champagne); }
+.footer-signup h4 { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.3rem; color: var(--ivory); margin-bottom: 0.5rem; }
+.footer-signup p { font-size: 0.86rem; margin-bottom: var(--sp-2); max-width: 380px; }
+.footer-signup form { display: flex; gap: 0; max-width: 380px; border-bottom: 1px solid var(--line-light); transition: border-color var(--transition); }
+.footer-signup form:focus-within { border-color: var(--champagne); }
+.footer-signup input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--ivory);
+  font-size: 0.88rem;
+  padding: 0.7rem 0;
 }
-.footer-col a, .footer-col p { display: block; color: var(--ivory-deep); font-size: 0.88rem; margin-bottom: 0.6rem; }
-.footer-col a:hover { color: var(--metallic); }
+.footer-signup input::placeholder { color: rgba(250,246,239,0.4); }
+.footer-signup button {
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  padding: 0.7rem 0 0.7rem 1rem;
+  transition: color var(--transition);
+}
+.footer-signup button:hover { color: var(--ivory); }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+.footer-links a { font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ivory-deep); }
+.footer-links a:hover { color: var(--metallic); }
 .footer-bottom {
   border-top: 1px solid var(--line-light);
   padding-top: var(--sp-3);
@@ -922,6 +1037,7 @@ body.nav-open { overflow: hidden; }
   flex-wrap: wrap;
   gap: var(--sp-2);
   justify-content: space-between;
+  align-items: center;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: rgba(250,246,239,0.45);
